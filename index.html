@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OpenClaw 工具资料站</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦞</text></svg>">
+</head>
+<body>
+    <!-- 顶部导航 -->
+    <nav class="navbar">
+        <div class="nav-brand">
+            <span class="logo">🦞</span>
+            <span class="title">OpenClaw 工具资料站</span>
+        </div>
+        <div class="nav-links">
+            <a href="#" class="nav-link active" data-page="overview">概览</a>
+            <a href="#" class="nav-link" data-page="exec">执行工具</a>
+            <a href="#" class="nav-link" data-page="security">安全审批</a>
+            <a href="#" class="nav-link" data-page="file">文件工具</a>
+            <a href="#" class="nav-link" data-page="web">网络工具</a>
+            <a href="#" class="nav-link" data-page="smart">智能工具</a>
+            <a href="#" class="nav-link" data-page="messaging">消息工具</a>
+            <span class="nav-search" onclick="openSearch()">🔍</span>
+            <button class="export-btn" onclick="printPage()">🖨️ 打印</button>
+        </div>
+    </nav>
+
+    <!-- 页面容器 -->
+    <main class="main-content">
+        
+        <!-- 概览页 -->
+        <section id="overview" class="page active">
+            <div class="hero">
+                <h1>🧠 OpenClaw 工具全景图</h1>
+                <p class="subtitle">了解 OpenClaw 工具系统、权限模型与工具间的关联</p>
+            </div>
+            
+            <!-- 核心脑图 -->
+            <div class="mindmap-container">
+                <!-- SVG 脑图 -->
+                <svg class="mindmap-svg" viewBox="0 0 1000 500">
+                    <defs>
+                        <linearGradient id="centerGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#ff6b35"/>
+                            <stop offset="100%" style="stop-color:#ff8f5c"/>
+                        </linearGradient>
+                        <filter id="glow">
+                            <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+                            <feMerge>
+                                <feMergeNode in="coloredBlur"/>
+                                <feMergeNode in="SourceGraphic"/>
+                            </feMerge>
+                        </filter>
+                    </defs>
+                    
+                    <!-- 连接线 -->
+                    <g class="mindmap-connections">
+                        <line x1="500" y1="80" x2="500" y2="180" class="connector"/>
+                        <line x1="500" y1="180" x2="150" y2="280" class="connector"/>
+                        <line x1="500" y1="180" x2="300" y2="280" class="connector"/>
+                        <line x1="500" y1="180" x2="450" y2="280" class="connector"/>
+                        <line x1="500" y1="180" x2="600" y2="280" class="connector"/>
+                        <line x1="500" y1="180" x2="750" y2="280" class="connector"/>
+                        <line x1="500" y1="180" x2="850" y2="280" class="connector"/>
+                        
+                        <!-- 子连接线 -->
+                        <line x1="150" y1="320" x2="100" y2="380" class="connector sub"/>
+                        <line x1="150" y1="320" x2="150" y2="380" class="connector sub"/>
+                        <line x1="150" y1="320" x2="200" y2="380" class="connector sub"/>
+                        
+                        <line x1="300" y1="320" x2="280" y2="380" class="connector sub"/>
+                        <line x1="300" y1="320" x2="320" y2="380" class="connector sub"/>
+                        
+                        <line x1="600" y1="320" x2="550" y2="380" class="connector sub"/>
+                        <line x1="600" y1="320" x2="600" y2="380" class="connector sub"/>
+                        <line x1="600" y1="320" x2="650" y2="380" class="connector sub"/>
+                        
+                        <line x1="750" y1="320" x2="720" y2="380" class="connector sub"/>
+                        <line x1="750" y1="320" x2="750" y2="380" class="connector sub"/>
+                        <line x1="750" y1="320" x2="780" y2="380" class="connector sub"/>
+                    </g>
+                    
+                    <!-- 中心节点 -->
+                    <g class="mindmap-node center" onclick="showPage('overview')">
+                        <circle cx="500" cy="80" r="50" fill="url(#centerGrad)"/>
+                        <text x="500" y="70" text-anchor="middle" fill="white" font-size="14" font-weight="bold">🦞 OpenClaw</text>
+                        <text x="500" y="90" text-anchor="middle" fill="white" font-size="10">工具系统</text>
+                    </g>
+                    
+                    <!-- 分类节点 -->
+                    <g class="mindmap-node" onclick="showPage('exec')">
+                        <circle cx="150" cy="280" r="40" fill="#161b22" stroke="#ff6b35" stroke-width="2"/>
+                        <text x="150" y="275" text-anchor="middle" fill="#f0f6fc" font-size="12">⚡ 执行</text>
+                        <text x="150" y="292" text-anchor="middle" fill="#8b949e" font-size="8">exec/process</text>
+                    </g>
+                    
+                    <g class="mindmap-node" onclick="showPage('security')">
+                        <circle cx="300" cy="280" r="40" fill="#161b22" stroke="#58a6ff" stroke-width="2"/>
+                        <text x="300" y="275" text-anchor="middle" fill="#f0f6fc" font-size="12">🔐 安全</text>
+                        <text x="300" y="292" text-anchor="middle" fill="#8b949e" font-size="8">elevated</text>
+                    </g>
+                    
+                    <g class="mindmap-node" onclick="showPage('file')">
+                        <circle cx="450" cy="280" r="40" fill="#161b22" stroke="#3fb950" stroke-width="2"/>
+                        <text x="450" y="275" text-anchor="middle" fill="#f0f6fc" font-size="12">📄 文件</text>
+                        <text x="450" y="292" text-anchor="middle" fill="#8b949e" font-size="8">diffs/pdf</text>
+                    </g>
+                    
+                    <g class="mindmap-node" onclick="showPage('web')">
+                        <circle cx="600" cy="280" r="40" fill="#161b22" stroke="#a371f7" stroke-width="2"/>
+                        <text x="600" y="275" text-anchor="middle" fill="#f0f6fc" font-size="12">🌐 网络</text>
+                        <text x="600" y="292" text-anchor="middle" fill="#8b949e" font-size="8">web_search</text>
+                    </g>
+                    
+                    <g class="mindmap-node" onclick="showPage('smart')">
+                        <circle cx="750" cy="280" r="40" fill="#161b22" stroke="#d29922" stroke-width="2"/>
+                        <text x="750" y="275" text-anchor="middle" fill="#f0f6fc" font-size="12">🧠 智能</text>
+                        <text x="750" y="292" text-anchor="middle" fill="#8b949e" font-size="8">thinking</text>
+                    </g>
+                    
+                    <g class="mindmap-node" onclick="showPage('messaging')">
+                        <circle cx="850" cy="280" r="40" fill="#161b22" stroke="#39c5cf" stroke-width="2"/>
+                        <text x="850" y="275" text-anchor="middle" fill="#f0f6fc" font-size="12">💬 消息</text>
+                        <text x="850" y="292" text-anchor="middle" fill="#8b949e" font-size="8">reactions</text>
+                    </g>
+                    
+                    <!-- 子工具节点 -->
+                    <g class="mindmap-node small" onclick="showPage('exec'); document.getElementById('exec-tool').scrollIntoView()">
+                        <circle cx="100" cy="400" r="25" fill="#21262d" stroke="#30363d"/>
+                        <text x="100" y="405" text-anchor="middle" fill="#f0f6fc" font-size="9">exec</text>
+                    </g>
+                    
+                    <g class="mindmap-node small" onclick="showPage('exec'); document.getElementById('process-tool').scrollIntoView()">
+                        <circle cx="150" cy="400" r="25" fill="#21262d" stroke="#30363d"/>
+                        <text x="150" y="405" text-anchor="middle" fill="#f0f6fc" font-size="9">process</text>
+                    </g>
+                    
+                    <g class="mindmap-node small" onclick="showPage('exec'); document.getElementById('apply-patch-tool').scrollIntoView()">
+                        <circle cx="200" cy="400" r="25" fill="#21262d" stroke="#30363d"/>
+                        <text x="200" y="405" text-anchor="middle" fill="#f0f6fc" font-size="9">patch</text>
+                    </g>
+                    
+                    <g class="mindmap-node small" onclick="showPage('security'); document.getElementById('elevated-tool').scrollIntoView()">
+                        <circle cx="280" cy="400" r="25" fill="#21262d" stroke="#30363d"/>
+                        <text x="280" y="405" text-anchor="middle" fill="#f0f6fc" font-size="9">elevated</text>
+                    </g>
+                    
+                    <g class="mindmap-node small" onclick="showPage('security'); document.getElementById('exec-approvals-tool').scrollIntoView()">
+                        <circle cx="320" cy="400" r="25" fill="#21262d" stroke="#30363d"/>
+                        <text x="320" y="405" text-anchor="middle" fill="#f0f6fc" font-size="9">approvals</text>
+                    </g>
+                    
+                    <g class="mindmap-node small" onclick="showPage('file'); document.getElementById('diffs-tool').scrollIntoView()">
+                        <circle cx="550" cy="400" r="25" fill="#21262d" stroke="#30363d"/>
+                        <text x="550" y="405" text-anchor="middle" fill="#f0f6fc" font-size="9">diffs</text>
+                    </g>
+                    
+                    <g class="mindmap-node small" onclick="showPage('file'); document.getElementById('pdf-tool').scrollIntoView()">
+                        <circle cx="600" cy="400" r="25" fill="#21262d" stroke="#30363d"/>
+                        <text x="600" y="405" text-anchor="middle" fill="#f0f6fc" font-size="9">pdf</text>
+                    </g>
+                    
+                    <g class="mindmap-node small" onclick="showPage('file'); document.getElementById('apply-patch-tool').scrollIntoView()">
+                        <circle cx="650" cy="400" r="25" fill="#21262d" stroke="#30363d"/>
+                        <text x="650" y="405" text-anchor="middle" fill="#f0f6fc" font-size="9">patch</text>
+                    </g>
+                    
+                    <g class="mindmap-node small" onclick="showPage('web'); document.getElementById('web-search-tool').scrollIntoView()">
+                        <circle cx="720" cy="400" r="25" fill="#21262d" stroke="#30363d"/>
+                        <text x="720" y="405" text-anchor="middle" fill="#f0f6fc" font-size="9">search</text>
+                    </g>
+                    
+                    <g class="mindmap-node small" onclick="showPage('web'); document.getElementById('web-fetch-tool').scrollIntoView()">
+                        <circle cx="750" cy="400" r="25" fill="#21262d" stroke="#30363d"/>
+                        <text x="750" y="405" text-anchor="middle" fill="#f0f6fc" font-size="9">fetch</text>
+                    </g>
+                    
+                    <g class="mindmap-node small" onclick="showPage('web'); document.getElementById('web-fetch-tool').scrollIntoView()">
+                        <circle cx="780" cy="400" r="25" fill="#21262d" stroke="#30363d"/>
+                        <text x="780" y="405" text-anchor="middle" fill="#f0f6fc" font-size="9">firecrawl</text>
+                    </g>
+                </svg>
+                
+                <div class="category-cards">
+                    <a href="#" class="category-card" data-page="exec">
+                        <div class="card-icon">⚡</div>
+                        <div class="card-title">执行工具</div>
+                        <div class="card-tools">exec, process, apply_patch</div>
+                    </a>
+                    <a href="#" class="category-card" data-page="security">
+                        <div class="card-icon">🔐</div>
+                        <div class="card-title">安全审批</div>
+                        <div class="card-tools">elevated, exec-approvals</div>
+                    </a>
+                    <a href="#" class="category-card" data-page="file">
+                        <div class="card-icon">📄</div>
+                        <div class="card-title">文件工具</div>
+                        <div class="card-tools">diffs, pdf</div>
+                    </a>
+                    <a href="#" class="category-card" data-page="web">
+                        <div class="card-icon">🌐</div>
+                        <div class="card-title">网络工具</div>
+                        <div class="card-tools">web_search, web_fetch</div>
+                    </a>
+                    <a href="#" class="category-card" data-page="smart">
+                        <div class="card-icon">🧠</div>
+                        <div class="card-title">智能工具</div>
+                        <div class="card-tools">thinking, lobster, loop-detection</div>
+                    </a>
+                </div>
+                
+                <!-- 工具列表 -->
+                <div class="tools-grid">
+                    <div class="tool-item" data-page="exec">
+                        <span class="tool-name">exec</span>
+                        <span class="tool-desc">Shell 命令执行</span>
+                    </div>
+                    <div class="tool-item" data-page="exec">
+                        <span class="tool-name">process</span>
+                        <span class="tool-desc">后台进程管理</span>
+                    </div>
+                    <div class="tool-item" data-page="exec">
+                        <span class="tool-name">apply_patch</span>
+                        <span class="tool-desc">结构化补丁</span>
+                    </div>
+                    <div class="tool-item" data-page="security">
+                        <span class="tool-name">elevated</span>
+                        <span class="tool-desc">提权模式</span>
+                    </div>
+                    <div class="tool-item" data-page="security">
+                        <span class="tool-name">exec-approvals</span>
+                        <span class="tool-desc">命令审批</span>
+                    </div>
+                    <div class="tool-item" data-page="file">
+                        <span class="tool-name">diffs</span>
+                        <span class="tool-desc">差异对比渲染</span>
+                    </div>
+                    <div class="tool-item" data-page="file">
+                        <span class="tool-name">pdf</span>
+                        <span class="tool-desc">PDF 分析</span>
+                    </div>
+                    <div class="tool-item" data-page="web">
+                        <span class="tool-name">web_search</span>
+                        <span class="tool-desc">网络搜索</span>
+                    </div>
+                    <div class="tool-item" data-page="web">
+                        <span class="tool-name">web_fetch</span>
+                        <span class="tool-desc">网页抓取</span>
+                    </div>
+                    <div class="tool-item" data-page="smart">
+                        <span class="tool-name">thinking</span>
+                        <span class="tool-desc">思考级别</span>
+                    </div>
+                    <div class="tool-item" data-page="smart">
+                        <span class="tool-name">lobster</span>
+                        <span class="tool-desc">工作流引擎</span>
+                    </div>
+                    <div class="tool-item" data-page="smart">
+                        <span class="tool-name">loop-detection</span>
+                        <span class="tool-desc">循环检测</span>
+                    </div>
+                    <div class="tool-item" data-page="overview">
+                        <span class="tool-name">reactions</span>
+                        <span class="tool-desc">消息反应</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 权限模型 -->
+            <div class="section">
+                <h2>🔑 权限模型</h2>
+                <div class="permission-flow">
+                    <div class="flow-step">
+                        <div class="step-num">1</div>
+                        <div class="step-title">Profile</div>
+                        <div class="step-desc">基础工具集</div>
+                    </div>
+                    <div class="flow-arrow">→</div>
+                    <div class="flow-step">
+                        <div class="step-num">2</div>
+                        <div class="step-title">Allow/Deny</div>
+                        <div class="step-desc">精细控制</div>
+                    </div>
+                    <div class="flow-arrow">→</div>
+                    <div class="flow-step">
+                        <div class="step-num">3</div>
+                        <div class="step-title">byProvider</div>
+                        <div class="step-desc">模型特定</div>
+                    </div>
+                    <div class="flow-arrow">→</div>
+                    <div class="flow-step">
+                        <div class="step-num">4</div>
+                        <div class="step-title">Sandbox</div>
+                        <div class="step-desc">执行隔离</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 执行工具页 -->
+        <section id="exec" class="page">
+            <div class="page-header">
+                <h1>⚡ 执行工具</h1>
+                <p>Shell 命令执行、后台进程管理、结构化补丁</p>
+            </div>
+            
+            <div class="tool-section" id="exec-tool">
+                <div class="tool-header">
+                    <div class="tool-badge">核心</div>
+                    <h2>exec - Shell 命令执行</h2>
+                </div>
+                <div class="tool-content">
+                    <div class="tool-description">
+                        <p>在工作区中运行 shell 命令，支持前台和后台执行。使用 <code>process</code> 工具管理后台会话。</p>
+                    </div>
+                    
+                    <h3>核心参数</h3>
+                    <table class="params-table">
+                        <thead>
+                            <tr><th>参数</th><th>类型</th><th>说明</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td class="param">command</td><td>string</td><td>要执行的命令（必需）</td></tr>
+                            <tr><td class="param">host</td><td>string</td><td>执行位置: sandbox | gateway | node</td></tr>
+                            <tr><td class="param">security</td><td>string</td><td>安全模式: deny | allowlist | full</td></tr>
+                            <tr><td class="param">ask</td><td>string</td><td>审批提示: off | on-miss | always</td></tr>
+                            <tr><td class="param">yieldMs</td><td>number</td><td>自动后台超时 (默认 10000)</td></tr>
+                            <tr><td class="param">background</td><td>boolean</td><td>立即后台执行</td></tr>
+                            <tr><td class="param">timeout</td><td>number</td><td>命令超时秒数 (默认 1800)</td></tr>
+                            <tr><td class="param">pty</td><td>boolean</td><td>伪终端执行</td></tr>
+                            <tr><td class="param">elevated</td><td>boolean</td><td>提权模式执行</td></tr>
+                        </tbody>
+                    </table>
+                    
+                    <h3>配置示例</h3>
+                    <div class="code-block">
+<pre>{
+  "tools": {
+    "exec": {
+      "host": "sandbox",
+      "security": "allowlist",
+      "ask": "always",
+      "safeBins": ["jq", "cut", "head", "tail"]
+    }
+  }
+}</pre>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="tool-section" id="process-tool">
+                <div class="tool-header">
+                    <div class="tool-badge">核心</div>
+                    <h2>process - 后台进程管理</h2>
+                </div>
+                <div class="tool-content">
+                    <div class="tool-description">
+                        <p>管理后台执行的会话，包括轮询输出、写入输入、终止进程等。</p>
+                    </div>
+                    
+                    <h3>核心操作</h3>
+                    <table class="params-table">
+                        <thead>
+                            <tr><th>操作</th><th>说明</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td class="param">list</td><td>列出所有后台会话</td></tr>
+                            <tr><td class="param">poll</td><td>获取新输出 + 退出状态</td></tr>
+                            <tr><td class="param">log</td><td>获取日志 (支持 offset/limit)</td></tr>
+                            <tr><td class="param">write</td><td>写入输入到会话</td></tr>
+                            <tr><td class="param">send-keys</td><td>发送按键 (tmux 风格)</td></tr>
+                            <tr><td class="param">paste</td><td>粘贴文本 (默认括号模式)</td></tr>
+                            <tr><td class="param">submit</td><td>发送回车</td></tr>
+                            <tr><td class="param">kill</td><td>终止会话</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <div class="tool-section" id="apply-patch-tool">
+                <div class="tool-header">
+                    <div class="tool-badge experimental">实验性</div>
+                    <h2>apply_patch - 结构化补丁</h2>
+                </div>
+                <div class="tool-content">
+                    <div class="tool-description">
+                        <p>使用结构化补丁格式应用文件变更，适合多文件或多处编辑场景。</p>
+                        <div class="note">⚠️ 默认禁用，需通过 <code>tools.exec.applyPatch.enabled</code> 启用</div>
+                    </div>
+                    
+                    <h3>补丁格式</h3>
+                    <div class="code-block">
+<pre>*** Begin Patch
+*** Add File: path/to/file.txt
++line 1
++line 2
+*** Update File: src/app.ts
+@@
+-old line
++new line
+*** Delete File: obsolete.txt
+*** End Patch</pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 安全审批页 -->
+        <section id="security" class="page">
+            <div class="page-header">
+                <h1>🔐 安全审批</h1>
+                <p>提权模式、命令审批、访问控制</p>
+            </div>
+            
+            <div class="tool-section" id="elevated-tool">
+                <div class="tool-header">
+                    <div class="tool-badge">核心</div>
+                    <h2>elevated - 提权模式</h2>
+                </div>
+                <div class="tool-content">
+                    <div class="tool-description">
+                        <p>允许沙箱中的代理在主机上执行命令。需要在沙箱模式下且 <code>tools.elevated</code> 启用。</p>
+                    </div>
+                    
+                    <h3>指令模式</h3>
+                    <div class="mode-cards">
+                        <div class="mode-card">
+                            <div class="mode-name">/elevated on</div>
+                            <div class="mode-desc">主机执行，保留审批</div>
+                        </div>
+                        <div class="mode-card">
+                            <div class="mode-name">/elevated ask</div>
+                            <div class="mode-desc">同 on，保留审批</div>
+                        </div>
+                        <div class="mode-card danger">
+                            <div class="mode-name">/elevated full</div>
+                            <div class="mode-desc">主机执行 + 跳过审批</div>
+                        </div>
+                        <div class="mode-card">
+                            <div class="mode-name">/elevated off</div>
+                            <div class="mode-desc">关闭提权</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="tool-section" id="exec-approvals-tool">
+                <div class="tool-header">
+                    <div class="tool-badge">核心</div>
+                    <h2>exec-approvals - 命令审批</h2>
+                </div>
+                <div class="tool-content">
+                    <div class="tool-description">
+                        <p>沙箱代理在主机执行命令前的审批机制。存储在 <code>~/.openclaw/exec-approvals.json</code></p>
+                    </div>
+                    
+                    <h3>安全模式</h3>
+                    <table class="params-table">
+                        <thead>
+                            <tr><th>模式</th><th>说明</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td class="param deny">deny</td><td>阻止所有主机执行请求</td></tr>
+                            <tr><td class="param allowlist">allowlist</td><td>只允许白名单中的命令</td></tr>
+                            <tr><td class="param full">full</td><td>允许所有命令</td></tr>
+                        </tbody>
+                    </table>
+                    
+                    <h3>提示策略</h3>
+                    <table class="params-table">
+                        <thead>
+                            <tr><th>策略</th><th>说明</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td class="param">off</td><td>从不提示</td></tr>
+                            <tr><td class="param">on-miss</td><td>白名单不匹配时提示</td></tr>
+                            <tr><td class="param">always</td><td>每次都提示</td></tr>
+                        </tbody>
+                    </table>
+                    
+                    <h3>配置示例</h3>
+                    <div class="code-block">
+<pre>{
+  "defaults": {
+    "security": "allowlist",
+    "ask": "on-miss",
+    "askFallback": "deny"
+  },
+  "agents": {
+    "main": {
+      "security": "allowlist",
+      "allowlist": ["~/Projects/**/bin/*"]
+    }
+  }
+}</pre>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 关联图 -->
+            <div class="tool-relation">
+                <h3>🔗 安全工具调用链</h3>
+                <div class="relation-chain">
+                    <div class="chain-step">
+                        <div class="chain-node">sandbox exec</div>
+                        <div class="chain-arrow">→</div>
+                    </div>
+                    <div class="chain-step">
+                        <div class="chain-node">elevated</div>
+                        <div class="chain-arrow">→</div>
+                    </div>
+                    <div class="chain-step">
+                        <div class="chain-node">exec-approvals</div>
+                        <div class="chain-arrow">→</div>
+                    </div>
+                    <div class="chain-step">
+                        <div class="chain-node success">执行/阻止</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 文件工具页 -->
+        <section id="file" class="page">
+            <div class="page-header">
+                <h1>📄 文件工具</h1>
+                <p>差异对比渲染、PDF 分析</p>
+            </div>
+            
+            <div class="tool-section" id="diffs-tool">
+                <div class="tool-header">
+                    <div class="tool-badge plugin">插件</div>
+                    <h2>diffs - 差异对比渲染</h2>
+                </div>
+                <div class="tool-content">
+                    <div class="tool-description">
+                        <p>可选插件工具，将修改内容渲染为可读的差异视图。支持 PNG/PDF 导出和交互式查看器。</p>
+                    </div>
+                    
+                    <h3>输入模式</h3>
+                    <table class="params-table">
+                        <thead>
+                            <tr><th>模式</th><th>说明</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td class="param">before/after</td><td>原始和修改后的文本</td></tr>
+                            <tr><td class="param">patch</td><td> unified diff 格式</td></tr>
+                        </tbody>
+                    </table>
+                    
+                    <h3>输出模式</h3>
+                    <table class="params-table">
+                        <thead>
+                            <tr><th>模式</th><th>说明</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td class="param">view</td><td>交互式查看器 (canvas)</td></tr>
+                            <tr><td class="param">file</td><td>PNG/PDF 文件</td></tr>
+                            <tr><td class="param">both</td><td>两者都要</td></tr>
+                        </tbody>
+                    </table>
+                    
+                    <h3>启用配置</h3>
+                    <div class="code-block">
+<pre>{
+  "plugins": {
+    "entries": {
+      "diffs": { "enabled": true }
+    }
+  }
+}</pre>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="tool-section" id="pdf-tool">
+                <div class="tool-header">
+                    <div class="tool-badge">核心</div>
+                    <h2>pdf - PDF 文档分析</h2>
+                </div>
+                <div class="tool-content">
+                    <div class="tool-description">
+                        <p>分析一个或多个 PDF 文档并返回文本内容。支持原生提供程序模式 (Anthropic/Google) 和提取回退模式。</p>
+                    </div>
+                    
+                    <h3>参数</h3>
+                    <table class="params-table">
+                        <thead>
+                            <tr><th>参数</th><th>类型</th><th>说明</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td class="param">pdf</td><td>string</td><td>单个 PDF 路径或 URL</td></tr>
+                            <tr><td class="param">pdfs</td><td>string[]</td><td>多个 PDF (最多10个)</td></tr>
+                            <tr><td class="param">prompt</td><td>string</td><td>分析提示 (默认 "Analyze this PDF")</td></tr>
+                            <tr><td class="param">pages</td><td>string</td><td>页码过滤 (如 "1-5" 或 "1,3,7-9")</td></tr>
+                            <tr><td class="param">model</td><td>string</td><td>模型覆盖</td></tr>
+                        </tbody>
+                    </table>
+                    
+                    <h3>配置</h3>
+                    <div class="code-block">
+<pre>{
+  "agents": {
+    "defaults": {
+      "pdfModel": {
+        "primary": "anthropic/claude-opus-4-6",
+        "fallbacks": ["openai/gpt-5-mini"]
+      },
+      "pdfMaxBytesMb": 10,
+      "pdfMaxPages": 20
+    }
+  }
+}</pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 网络工具页 -->
+        <section id="web" class="page">
+            <div class="page-header">
+                <h1>🌐 网络工具</h1>
+                <p>网络搜索、网页抓取</p>
+            </div>
+            
+            <div class="tool-section" id="web-search-tool">
+                <div class="tool-header">
+                    <div class="tool-badge">核心</div>
+                    <h2>web_search - 网络搜索</h2>
+                </div>
+                <div class="tool-content">
+                    <div class="tool-description">
+                        <p>使用配置的提供程序搜索网络。支持 Brave Search、Gemini、Grok、Kimi、Perplexity。</p>
+                    </div>
+                    
+                    <h3>提供程序</h3>
+                    <table class="params-table">
+                        <thead>
+                            <tr><th>提供程序</th><th>说明</th><th>API 密钥</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td class="param">brave</td><td>Brave Search API</td><td>BRAVE_API_KEY</td></tr>
+                            <tr><td class="param">gemini</td><td>Google Search grounding</td><td>GEMINI_API_KEY</td></tr>
+                            <tr><td class="param">grok</td><td>xAI web-grounded</td><td>XAI_API_KEY</td></tr>
+                            <tr><td class="param">kimi</td><td>Moonshot web search</td><td>KIMI_API_KEY</td></tr>
+                            <tr><td class="param">perplexity</td><td>Perplexity Search API</td><td>PERPLEXITY_API_KEY</td></tr>
+                        </tbody>
+                    </table>
+                    
+                    <h3>参数</h3>
+                    <table class="params-table">
+                        <thead>
+                            <tr><th>参数</th><th>类型</th><th>说明</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td class="param">query</td><td>string</td><td>搜索查询 (必需)</td></tr>
+                            <tr><td class="param">count</td><td>number</td><td>结果数量 (1-10)</td></tr>
+                            <tr><td class="param">country</td><td>string</td><td>2字母国家代码</td></tr>
+                            <tr><td class="param">language</td><td>string</td><td>ISO 639-1 语言码</td></tr>
+                            <tr><td class="param">freshness</td><td>string</td><td>时间过滤: day/week/month/year</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <div class="tool-section" id="web-fetch-tool">
+                <div class="tool-header">
+                    <div class="tool-badge">核心</div>
+                    <h2>web_fetch - 网页抓取</h2>
+                </div>
+                <div class="tool-content">
+                    <div class="tool-description">
+                        <p>获取 URL 并提取可读内容 (HTML → markdown/text)。不支持 JavaScript 渲染的网站。</p>
+                    </div>
+                    
+                    <h3>参数</h3>
+                    <table class="params-table">
+                        <thead>
+                            <tr><th>参数</th><th>类型</th><th>说明</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td class="param">url</td><td>string</td><td>目标 URL (必需, http/https)</td></tr>
+                            <tr><td class="param">extractMode</td><td>string</td><td>markdown | text</td></tr>
+                            <tr><td class="param">maxChars</td><td>number</td><td>截断长度</td></tr>
+                        </tbody>
+                    </table>
+                    
+                    <h3>配置</h3>
+                    <div class="code-block">
+<pre>{
+  "tools": {
+    "web": {
+      "search": { "provider": "brave" },
+      "fetch": {
+        "enabled": true,
+        "maxChars": 50000,
+        "firecrawl": { "enabled": true }
+      }
+    }
+  }
+}</pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 智能工具页 -->
+        <section id="smart" class="page">
+            <div class="page-header">
+                <h1>🧠 智能工具</h1>
+                <p>思考级别、工作流引擎、循环检测</p>
+            </div>
+            
+            <div class="tool-section" id="thinking-tool">
+                <div class="tool-header">
+                    <div class="tool-badge">核心</div>
+                    <h2>thinking - 思考级别</h2>
+                </div>
+                <div class="tool-content">
+                    <div class="tool-description">
+                        <p>控制模型的思考预算。指令形式: <code>/think &lt;level&gt;</code>, <code>/t &lt;level&gt;</code>, <code>/thinking &lt;level&gt;</code></p>
+                    </div>
+                    
+                    <h3>级别</h3>
+                    <table class="params-table">
+                        <thead>
+                            <tr><th>级别</th><th>说明</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td class="param">off</td><td>禁用思考</td></tr>
+                            <tr><td class="param">minimal</td><td>基础思考</td></tr>
+                            <tr><td class="param">low</td><td>轻度思考</td></tr>
+                            <tr><td class="param">medium</td><td>中等思考</td></tr>
+                            <tr><td class="param">high</td><td>深度思考 (ultrathink)</td></tr>
+                            <tr><td class="param">xhigh</td><td>极限思考 (ultrathink+, 仅 GPT-5.2/Codex)</td></tr>
+                            <tr><td class="param">adaptive</td><td>提供程序自适应 (Claude 4.6 默认)</td></tr>
+                        </tbody>
+                    </table>
+                    
+                    <h3>指令示例</h3>
+                    <div class="code-block">
+<pre>/think high          # 本次消息深度思考
+/think:medium        # 设置会话默认级别
+/t off               # 禁用思考</pre>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="tool-section" id="lobster-tool">
+                <div class="tool-header">
+                    <div class="tool-badge plugin">插件</div>
+                    <h2>lobster - 工作流引擎</h2>
+                </div>
+                <div class="tool-content">
+                    <div class="tool-description">
+                        <p>类型化工作流运行时，支持可恢复的审批流程。需安装 Lobster CLI 并启用插件。</p>
+                    </div>
+                    
+                    <h3>核心概念</h3>
+                    <ul class="feature-list">
+                        <li><strong>单次调用</strong>: 替代多次工具调用</li>
+                        <li><strong>审批内置</strong>: 副作用自动暂停等待批准</li>
+                        <li><strong>可恢复</strong>: 暂停返回 token，批准后继续</li>
+                    </ul>
+                    
+                    <h3>启用配置</h3>
+                    <div class="code-block">
+<pre>{
+  "tools": {
+    "alsoAllow": ["lobster"]
+  }
+}</pre>
+                    </div>
+                    
+                    <h3>工作流示例</h3>
+                    <div class="code-block">
+<pre>{
+  "action": "run",
+  "pipeline": "email.triage --limit 20",
+  "timeoutMs": 30000
+}</pre>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="tool-section" id="loop-detection-tool">
+                <div class="tool-header">
+                    <div class="tool-badge">核心</div>
+                    <h2>loop-detection - 循环检测</h2>
+                </div>
+                <div class="tool-content">
+                    <div class="tool-description">
+                        <p>防止代理陷入重复的工具调用模式。默认禁用，需显式启用。</p>
+                    </div>
+                    
+                    <h3>检测器</h3>
+                    <table class="params-table">
+                        <thead>
+                            <tr><th>检测器</th><th>说明</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td class="param">genericRepeat</td><td>相同工具+相同参数重复调用</td></tr>
+                            <tr><td class="param">knownPollNoProgress</td><td>轮询工具无状态变化</td></tr>
+                            <tr><td class="param">pingPong</td><td>A/B/A/B 交替模式</td></tr>
+                        </tbody>
+                    </table>
+                    
+                    <h3>配置</h3>
+                    <div class="code-block">
+<pre>{
+  "tools": {
+    "loopDetection": {
+      "enabled": true,
+      "warningThreshold": 10,
+      "criticalThreshold": 20,
+      "globalCircuitBreakerThreshold": 30,
+      "detectors": {
+        "genericRepeat": true,
+        "knownPollNoProgress": true,
+        "pingPong": true
+      }
+    }
+  }
+}</pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <p>📖 来源: <a href="https://docs.openclaw.ai/tools" target="_blank">OpenClaw 官方文档</a></p>
+        <p class="copyright">🦞 OpenClaw 工具资料站 | 生成时间: 2026年3月</p>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
+
+        <!-- 消息工具页 -->
+        <section id="messaging" class="page">
+            <div class="page-header">
+                <h1>💬 消息工具</h1>
+                <p>跨平台消息、反应表情</p>
+            </div>
+            
+            <div class="tool-section" id="reactions-tool">
+                <div class="tool-header">
+                    <div class="tool-badge">核心</div>
+                    <h2>reactions - 消息反应</h2>
+                </div>
+                <div class="tool-content">
+                    <div class="tool-description">
+                        <p>跨平台共享的反应语义。用于添加/移除消息表情反应。</p>
+                    </div>
+                    
+                    <h3>核心规则</h3>
+                    <table class="params-table">
+                        <thead>
+                            <tr><th>规则</th><th>说明</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td class="param">emoji 必填</td><td>添加反应时需要指定 emoji</td></tr>
+                            <tr><td class="param">emoji=""</td><td>移除 bot 的所有反应</td></tr>
+                            <tr><td class="param">remove: true</td><td>移除指定的 emoji</td></tr>
+                        </tbody>
+                    </table>
+                    
+                    <h3>平台差异</h3>
+                    <table class="params-table">
+                        <thead>
+                            <tr><th>平台</th><th>empty emoji</th><th>remove: true</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td class="param">Discord/Slack</td><td>移除所有 bot 反应</td><td>仅移除指定 emoji</td></tr>
+                            <tr><td class="param">Google Chat</td><td>移除 app 所有反应</td><td>仅移除指定 emoji</td></tr>
+                            <tr><td class="param">Telegram</td><td>移除 bot 反应</td><td>仍需非空 emoji</td></tr>
+                            <tr><td class="param">WhatsApp</td><td>移除 bot 反应</td><td>映射到 empty emoji</td></tr>
+                            <tr><td class="param">Signal</td><td>—</td><td>需 reactionNotifications 启用</td></tr>
+                        </tbody>
+                    </table>
+                    
+                    <h3>配置示例</h3>
+                    <div class="code-block">
+<pre>// 添加反应
+{
+  "action": "react",
+  "emoji": "👍",
+  "messageId": "12345"
+}
+
+// 移除反应
+{
+  "action": "react",
+  "emoji": "👍",
+  "remove": true,
+  "messageId": "12345"
+}</pre>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- message 工具 -->
+            <div class="tool-section" id="message-tool">
+                <div class="tool-header">
+                    <div class="tool-badge">核心</div>
+                    <h2>message - 消息发送</h2>
+                </div>
+                <div class="tool-content">
+                    <div class="tool-description">
+                        <p>跨 Discord/Google Chat/Slack/Telegram/WhatsApp/Signal/iMessage/MS Teams 发送消息。</p>
+                    </div>
+                    
+                    <h3>核心操作</h3>
+                    <table class="params-table">
+                        <thead>
+                            <tr><th>操作</th><th>说明</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td class="param">send</td><td>发送文本 + 媒体</td></tr>
+                            <tr><td class="param">poll</td><td>创建投票</td></tr>
+                            <tr><td class="param">react/reactions</td><td>消息反应</td></tr>
+                            <tr><td class="param">thread-create</td><td>创建线程</td></tr>
+                            <tr><td class="param">search</td><td>搜索消息</td></tr>
+                            <tr><td class="param">permissions</td><td>权限管理</td></tr>
+                        </tbody>
+                    </table>
+                    
+                    <h3>工具分组</h3>
+                    <div class="code-block">
+<pre>group:messaging = message</pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 搜索弹窗 -->
+    <div id="search-modal" class="search-modal">
+        <div class="search-modal-content">
+            <div class="search-header">
+                <input type="text" id="search-input" placeholder="搜索工具..." autofocus>
+                <button class="search-close" onclick="closeSearch()">×</button>
+            </div>
+            <div id="search-results" class="search-results"></div>
+        </div>
+    </div>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <p>📖 来源: <a href="https://docs.openclaw.ai/tools" target="_blank">OpenClaw 官方文档</a></p>
+        <p class="copyright">🦞 OpenClaw 工具资料站 | 生成时间: 2026年3月</p>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
